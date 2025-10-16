@@ -2,6 +2,8 @@
 
 A clean, modern, and responsive e-commerce merchant admin dashboard focused on Payment Settings. This is a front-end UI prototype built with vanilla HTML, CSS, and JavaScript.
 
+🔗 **[View Live Demo](https://yourusername.github.io/ui-proto-payment-settings/)** *(Update this URL after deployment)*
+
 ## Features
 
 - **Modern Dashboard Layout**: Clean sidebar navigation with responsive design
@@ -38,6 +40,31 @@ The dashboard includes placeholder sections for:
 2. The dashboard will load with the Payment Settings page active
 3. Use the sidebar navigation to explore different sections
 4. The interface is fully responsive - try resizing your browser window
+
+## Deployment to GitHub Pages
+
+This prototype is deployed using GitHub Pages. To deploy your own version:
+
+1. **Create a GitHub repository**
+   ```bash
+   # Already initialized! Just create a repo on GitHub and push
+   ```
+
+2. **Push to GitHub**
+   ```bash
+   git remote add origin https://github.com/YOUR-USERNAME/YOUR-REPO-NAME.git
+   git branch -M main
+   git push -u origin main
+   ```
+
+3. **Enable GitHub Pages**
+   - Go to your repository on GitHub
+   - Click "Settings" → "Pages"
+   - Under "Source", select "main" branch
+   - Click "Save"
+   - Your site will be live at: `https://YOUR-USERNAME.github.io/YOUR-REPO-NAME/`
+
+4. **Update the live demo link** in this README with your actual GitHub Pages URL
 
 ## Browser Support
 
