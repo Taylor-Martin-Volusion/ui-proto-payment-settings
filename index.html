@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Merchant Admin Dashboard - Payment Settings</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Top Navigation -->
+        <header class="top-nav">
+            <div class="nav-left">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-gem"></i>
+                    </div>
+                </div>
+                <nav class="nav-menu">
+                    <ul class="nav-list">
+                        <li class="nav-item">
+                            <a href="#dashboard" class="nav-link">DASHBOARD</a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="#orders" class="nav-link">ORDERS</a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="#customers" class="nav-link">CUSTOMERS</a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="#inventory" class="nav-link">INVENTORY</a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="#marketing" class="nav-link">MARKETING</a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="#design" class="nav-link">DESIGN</a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="#reports" class="nav-link">REPORTS</a>
+                        </li>
+                        <li class="nav-item active">
+                            <a href="#settings" class="nav-link">SETTINGS</a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+            <div class="nav-right">
+                <div class="nav-actions">
+                    <button class="nav-action-btn">Feedback</button>
+                    <button class="nav-action-btn">Get Help</button>
+                    <div class="user-menu">
+                        <span class="user-initials">AT</span>
+                        <i class="fas fa-external-link-alt"></i>
+                    </div>
+                </div>
+            </div>
+        </header>
+        
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Top Header -->
+            <div class="content-header">
+                <div class="header-left">
+                    <h1 class="page-title">Payment Settings</h1>
+                </div>
+                <div class="header-right">
+                    <div class="header-actions">
+                        <button class="btn btn-primary" id="addPaymentMethodBtn">
+                            <i class="fas fa-plus"></i>
+                            Add Payment Method
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Payment Settings Content -->
+            <div class="content-body">
+                <div class="payment-settings-container">
+                    <!-- Payment Methods Section -->
+                    <div class="settings-section" id="payment-methods">
+                        <div class="section-header">
+                            <h2 class="section-title">
+                                <i class="fas fa-credit-card"></i>
+                                Payment Methods
+                            </h2>
+                            <p class="section-description">Configure accepted payment methods and their settings</p>
+                        </div>
+                        <div class="section-content">
+                            <!-- Volusion Payments Promotion -->
+                            <div class="volusion-payments-promo">
+                                <div class="promo-header">
+                                    <div class="promo-icon">
+                                        <i class="fas fa-gem"></i>
+                                    </div>
+                                    <div class="promo-content">
+                                        <h3 class="promo-title">Volusion Payments Powered by Stripe</h3>
+                                        <p class="promo-subtitle">Our recommended integrated payment solution with competitive rates and no gateway fees</p>
+                                    </div>
+                                    <span class="promo-badge">Recommended</span>
+                                </div>
+                                
+                                <div class="promo-highlights">
+                                    <button class="highlight-btn" data-modal="instantSetupModal">
+                                        <div class="highlight-item">
+                                            <i class="fas fa-bolt"></i>
+                                            <span>Instant Setup</span>
+                                        </div>
+                                    </button>
+                                    <button class="highlight-btn" data-modal="fraudProtectionModal">
+                                        <div class="highlight-item">
+                                            <i class="fas fa-shield-alt"></i>
+                                            <span>Fraud Protection</span>
+                                        </div>
+                                    </button>
+                                    <button class="highlight-btn" data-modal="applePayModal">
+                                        <div class="highlight-item">
+                                            <i class="fas fa-mobile-alt"></i>
+                                            <span>Apple Pay & More</span>
+                                        </div>
+                                    </button>
+                                    <button class="highlight-btn" data-modal="noGatewayFeesModal">
+                                        <div class="highlight-item">
+                                            <i class="fas fa-dollar-sign"></i>
+                                            <span>No Gateway Fees</span>
+                                        </div>
+                                    </button>
+                                </div>
+                                
+                                <div class="promo-actions">
+                                    <button class="btn btn-primary" id="getStartedVolusionBtn">
+                                        <i class="fas fa-rocket"></i>
+                                        Get Started
+                                    </button>
+                                    <button class="btn btn-secondary-outline" id="learnMoreVolusionBtn">
+                                        <i class="fas fa-info-circle"></i>
+                                        Learn More
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Processing Settings Section -->
+                    <div class="settings-section" id="processing-settings">
+                        <div class="section-header">
+                            <h2 class="section-title">
+                                <i class="fas fa-cogs"></i>
+                                Processing Settings
+                            </h2>
+                            <p class="section-description">Manage payment processing rules and preferences</p>
+                        </div>
+                        <div class="section-content">
+                            <div class="processing-options">
+                                <div class="processing-option">
+                                    <div class="option-info">
+                                        <h4 class="option-title">Payment Capture Settings</h4>
+                                        <p class="option-description">Configure how and when payments are captured from customers</p>
+                                    </div>
+                                    <button class="btn btn-secondary" id="paymentCaptureBtn">
+                                        <i class="fas fa-credit-card"></i>
+                                        Configure
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Security Settings Section -->
+                    <div class="settings-section" id="security-settings">
+                        <div class="section-header">
+                            <h2 class="section-title">
+                                <i class="fas fa-shield-alt"></i>
+                                Security Settings
+                            </h2>
+                            <p class="section-description">Configure fraud protection and security measures</p>
+                        </div>
+                        <div class="section-content">
+                            <div class="placeholder-content">
+                                <i class="fas fa-shield-alt placeholder-icon"></i>
+                                <h3>Security Configuration</h3>
+                                <p>This section will contain security and fraud protection settings.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Webhooks Section -->
+                    <div class="settings-section" id="webhooks">
+                        <div class="section-header">
+                            <h2 class="section-title">
+                                <i class="fas fa-link"></i>
+                                Webhooks & Notifications
+                            </h2>
+                            <p class="section-description">Manage payment event notifications and webhooks</p>
+                        </div>
+                        <div class="section-content">
+                            <div class="placeholder-content">
+                                <i class="fas fa-link placeholder-icon"></i>
+                                <h3>Webhook Configuration</h3>
+                                <p>This section will contain webhook and notification settings.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <!-- Instant Setup Modal -->
+    <div class="modal-overlay" id="instantSetupModal">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h3 class="modal-title">
+                    <i class="fas fa-bolt"></i>
+                    Instant Setup
+                </h3>
+                <button class="modal-close" data-modal="instantSetupModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-intro">
+                    <div class="intro-icon">
+                        <i class="fas fa-rocket"></i>
+                    </div>
+                    <p class="intro-text">
+                        Get your payment processing up and running quickly with our streamlined onboarding process.
+                    </p>
+                </div>
+                
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <h4>Quick Onboarding</h4>
+                        <p>Complete setup in minutes with our simplified application process designed for speed and efficiency.</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-user-check"></i>
+                        </div>
+                        <h4>Automated Verification</h4>
+                        <p>Advanced verification systems reduce manual review time and get you accepting payments faster.</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-plug"></i>
+                        </div>
+                        <h4>Seamless Integration</h4>
+                        <p>Pre-built integration with your Volusion store means no complex technical setup required.</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-headset"></i>
+                        </div>
+                        <h4>Setup Support</h4>
+                        <p>Dedicated support team available to help you through the setup process if needed.</p>
+                    </div>
+                </div>
+                
+                <div class="modal-actions">
+                    <button class="btn btn-primary btn-large">
+                        <i class="fas fa-play"></i>
+                        Start Setup Now
+                    </button>
+                    <button class="btn btn-secondary" data-modal="instantSetupModal">
+                        Close
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Fraud Protection Modal -->
+    <div class="modal-overlay" id="fraudProtectionModal">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h3 class="modal-title">
+                    <i class="fas fa-shield-alt"></i>
+                    Fraud Protection
+                </h3>
+                <button class="modal-close" data-modal="fraudProtectionModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-intro">
+                    <div class="intro-icon">
+                        <i class="fas fa-shield-check"></i>
+                    </div>
+                    <p class="intro-text">
+                        Advanced security measures to protect your business from fraudulent transactions and chargebacks.
+                    </p>
+                </div>
+                
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <h4>Machine Learning Detection</h4>
+                        <p>AI-powered fraud detection analyzes transaction patterns to identify suspicious activity in real-time.</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-ban"></i>
+                        </div>
+                        <h4>Chargeback Protection</h4>
+                        <p>Comprehensive dispute management and chargeback protection to safeguard your revenue.</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-eye"></i>
+                        </div>
+                        <h4>Real-time Monitoring</h4>
+                        <p>24/7 transaction monitoring with instant alerts for suspicious activity or high-risk transactions.</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-cog"></i>
+                        </div>
+                        <h4>Customizable Rules</h4>
+                        <p>Set custom fraud prevention rules based on your business needs and risk tolerance.</p>
+                    </div>
+                </div>
+                
+                <div class="security-highlight">
+                    <h4><i class="fas fa-lock"></i> Enterprise-Grade Security</h4>
+                    <p>PCI DSS Level 1 compliance • 3D Secure authentication • Encryption at rest and in transit</p>
+                </div>
+                
+                <div class="modal-actions">
+                    <button class="btn btn-primary btn-large">
+                        <i class="fas fa-shield-alt"></i>
+                        Enable Protection
+                    </button>
+                    <button class="btn btn-secondary" data-modal="fraudProtectionModal">
+                        Close
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Apple Pay & More Modal -->
+    <div class="modal-overlay" id="applePayModal">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h3 class="modal-title">
+                    <i class="fas fa-mobile-alt"></i>
+                    Apple Pay & More
+                </h3>
+                <button class="modal-close" data-modal="applePayModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-intro">
+                    <div class="intro-icon">
+                        <i class="fas fa-wallet"></i>
+                    </div>
+                    <p class="intro-text">
+                        Support for Apple Pay, Google Pay, and other digital wallet solutions to provide customers with convenient payment options.
+                    </p>
+                </div>
+                
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fab fa-apple"></i>
+                        </div>
+                        <h4>Apple Pay</h4>
+                        <p>One-touch payments with Touch ID and Face ID for seamless checkout on iOS devices.</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fab fa-google"></i>
+                        </div>
+                        <h4>Google Pay</h4>
+                        <p>Fast, secure payments for Android users with biometric authentication and tokenization.</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-link"></i>
+                        </div>
+                        <h4>Stripe Link</h4>
+                        <p>One-click checkout for returning customers using Stripe's Link technology for faster conversions.</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-calendar-alt"></i>
+                        </div>
+                        <h4>Buy Now, Pay Later</h4>
+                        <p>Offer flexible payment options through Affirm and other BNPL providers to increase conversion rates.</p>
+                    </div>
+                </div>
+                
+                <div class="conversion-highlight">
+                    <h4><i class="fas fa-chart-line"></i> Boost Conversions</h4>
+                    <p>Studies show that offering digital wallet options can increase conversion rates by up to 30%</p>
+                </div>
+                
+                <div class="modal-actions">
+                    <button class="btn btn-primary btn-large">
+                        <i class="fas fa-mobile-alt"></i>
+                        Enable Wallet Payments
+                    </button>
+                    <button class="btn btn-secondary" data-modal="applePayModal">
+                        Close
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- No Gateway Fees Modal -->
+    <div class="modal-overlay" id="noGatewayFeesModal">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h3 class="modal-title">
+                    <i class="fas fa-dollar-sign"></i>
+                    No Gateway Fees
+                </h3>
+                <button class="modal-close" data-modal="noGatewayFeesModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-intro">
+                    <div class="intro-icon">
+                        <i class="fas fa-piggy-bank"></i>
+                    </div>
+                    <p class="intro-text">
+                        No gateway maintenance fees with transparent, competitive processing rates and no hidden costs.
+                    </p>
+                </div>
+                
+                <div class="pricing-comparison">
+                    <div class="pricing-card preferred">
+                        <div class="pricing-header">
+                            <h4>Volusion Payments</h4>
+                            <span class="pricing-badge">Recommended</span>
+                        </div>
+                        <div class="pricing-details">
+                            <div class="price-item">
+                                <span class="price-label">Gateway Fees</span>
+                                <span class="price-value free">$0</span>
+                            </div>
+                            <div class="price-item">
+                                <span class="price-label">Processing Rate</span>
+                                <span class="price-value">2.9% + 30¢</span>
+                            </div>
+                            <div class="price-item">
+                                <span class="price-label">Setup Fee</span>
+                                <span class="price-value free">$0</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="pricing-card">
+                        <div class="pricing-header">
+                            <h4>Non-Preferred Gateways</h4>
+                        </div>
+                        <div class="pricing-details">
+                            <div class="price-item">
+                                <span class="price-label">Gateway Fees</span>
+                                <span class="price-value">0.35% - 1.25%</span>
+                            </div>
+                            <div class="price-item">
+                                <span class="price-label">Processing Rate</span>
+                                <span class="price-value">Varies</span>
+                            </div>
+                            <div class="price-item">
+                                <span class="price-label">Setup Fee</span>
+                                <span class="price-value">Varies</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="savings-highlight">
+                    <h4><i class="fas fa-calculator"></i> Calculate Your Savings</h4>
+                    <p>For a store processing $10,000/month, you could save $35-$125 monthly in gateway fees alone</p>
+                </div>
+                
+                <div class="modal-actions">
+                    <button class="btn btn-primary btn-large">
+                        <i class="fas fa-calculator"></i>
+                        Calculate My Savings
+                    </button>
+                    <button class="btn btn-secondary" data-modal="noGatewayFeesModal">
+                        Close
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Get Started Modal -->
+    <div class="modal-overlay" id="getStartedModal">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h3 class="modal-title">Get Started with Volusion Payments</h3>
+                <button class="modal-close" data-modal="getStartedModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-intro">
+                    <div class="intro-icon">
+                        <i class="fas fa-rocket"></i>
+                    </div>
+                    <p class="intro-text">
+                        Ready to start accepting payments? The setup process is quick and straightforward. 
+                        Let's get your Volusion Payments account configured.
+                    </p>
+                </div>
+                
+                <div class="setup-steps">
+                    <div class="step-item">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h4>Provide Business Information</h4>
+                            <p>Enter your business details, tax ID, and banking information for payouts.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step-item">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h4>Verify Your Identity</h4>
+                            <p>Quick identity verification process to ensure secure account setup.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step-item">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h4>Configure Payment Settings</h4>
+                            <p>Set up your preferred currencies, payout schedule, and payment methods.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="step-item">
+                        <div class="step-number">4</div>
+                        <div class="step-content">
+                            <h4>Start Accepting Payments</h4>
+                            <p>Your account will be activated and ready to process transactions.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="setup-time">
+                    <div class="time-estimate">
+                        <i class="fas fa-clock"></i>
+                        <span>Estimated setup time: 5-10 minutes</span>
+                    </div>
+                </div>
+                
+                <div class="modal-actions">
+                    <button class="btn btn-primary btn-large">
+                        <i class="fas fa-play"></i>
+                        Start Setup Process
+                    </button>
+                    <button class="btn btn-secondary" data-modal="getStartedModal">
+                        Maybe Later
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Learn More Modal -->
+    <div class="modal-overlay" id="learnMoreModal">
+        <div class="modal-container modal-large">
+            <div class="modal-header">
+                <h3 class="modal-title">Volusion Payments Powered by Stripe</h3>
+                <button class="modal-close" data-modal="learnMoreModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="info-section">
+                    <h4>Why Choose Volusion Payments?</h4>
+                    <p>
+                        Volusion's payments orchestration architecture, fully-integrated payments solution, 
+                        and additional payment options means getting paid has never been simpler or more secure.
+                    </p>
+                </div>
+                
+                <div class="benefits-detailed">
+                    <div class="benefit-detailed">
+                        <div class="benefit-header">
+                            <i class="fas fa-tachometer-alt"></i>
+                            <h5>Centralized Dashboard</h5>
+                        </div>
+                        <p>Manage all your payment operations from one unified interface with comprehensive reporting and analytics.</p>
+                    </div>
+                    
+                    <div class="benefit-detailed">
+                        <div class="benefit-header">
+                            <i class="fas fa-mobile-alt"></i>
+                            <h5>Wallet Payments</h5>
+                        </div>
+                        <p>Support for Apple Pay, Google Pay, and other digital wallet solutions to provide customers with convenient payment options.</p>
+                    </div>
+                    
+                    <div class="benefit-detailed">
+                        <div class="benefit-header">
+                            <i class="fas fa-calendar-alt"></i>
+                            <h5>Buy Now, Pay Later</h5>
+                        </div>
+                        <p>Offer flexible payment options through Affirm and other BNPL providers to increase conversion rates.</p>
+                    </div>
+                    
+                    <div class="benefit-detailed">
+                        <div class="benefit-header">
+                            <i class="fas fa-link"></i>
+                            <h5>Stripe's Link Payment Method</h5>
+                        </div>
+                        <p>One-click checkout for returning customers using Stripe's Link technology for faster conversions.</p>
+                    </div>
+                    
+                    <div class="benefit-detailed">
+                        <div class="benefit-header">
+                            <i class="fas fa-headset"></i>
+                            <h5>24/7 Support</h5>
+                        </div>
+                        <p>Round-the-clock customer support to help you resolve any payment-related issues quickly.</p>
+                    </div>
+                    
+                    <div class="benefit-detailed">
+                        <div class="benefit-header">
+                            <i class="fas fa-lock"></i>
+                            <h5>Solid Security</h5>
+                        </div>
+                        <p>Enterprise-grade security with PCI compliance and advanced fraud detection to protect your business.</p>
+                    </div>
+                </div>
+                
+                <div class="comparison-note">
+                    <div class="note-icon">
+                        <i class="fas fa-info-circle"></i>
+                    </div>
+                    <div class="note-content">
+                        <h5>Preferred Gateway Advantage</h5>
+                        <p>
+                            Volusion's integrated credit card processing solution is our preferred payment gateway because 
+                            it offers faster setup with less hassle and a dedicated team of customer service representatives 
+                            who ensure that you get your money fast.
+                        </p>
+                        <small>*Volusion Payments Powered by Stripe is only available to U.S. merchants at this time.</small>
+                    </div>
+                </div>
+                
+                <div class="modal-actions">
+                    <button class="btn btn-primary btn-large">
+                        <i class="fas fa-rocket"></i>
+                        Get Started Now
+                    </button>
+                    <button class="btn btn-secondary-outline">
+                        <i class="fas fa-external-link-alt"></i>
+                        Visit Volusion.com/payments
+                    </button>
+                    <button class="btn btn-secondary" data-modal="learnMoreModal">
+                        Close
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Volusion Payments Sign Up Modal -->
+    <div class="modal-overlay" id="signUpModal">
+        <div class="modal-container signup-modal">
+            <div class="signup-content">
+                <div class="signup-left">
+                    <div class="signup-header">
+                        <div class="volusion-logo">
+                            <div class="logo-icon">
+                                <i class="fas fa-gem"></i>
+                            </div>
+                            <span class="logo-text">Volusion</span>
+                        </div>
+                        <button class="modal-close" data-modal="signUpModal">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                    <div class="signup-info">
+                        <h2>Volusion partners with Stripe for secure payments.</h2>
+                        <div class="back-link">
+                            <i class="fas fa-arrow-left"></i>
+                            <span>Return to Volusion</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="signup-right">
+                    <div class="signup-form-container">
+                        <form class="signup-form" id="signupForm">
+                            <h3>Sign in</h3>
+                            
+                            <div class="form-group">
+                                <label for="emailAddress">Email address</label>
+                                <input 
+                                    type="email" 
+                                    id="emailAddress" 
+                                    name="email" 
+                                    placeholder="taylor.martin@volusion.com"
+                                    required
+                                />
+                            </div>
+                            
+                            <button type="submit" class="btn-submit">
+                                Submit
+                                <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </form>
+                        
+                        <div class="signup-footer">
+                            <div class="powered-by">
+                                <span>Powered by</span>
+                                <div class="stripe-logo">
+                                    <span>stripe</span>
+                                </div>
+                            </div>
+                            <div class="footer-links">
+                                <a href="#" class="footer-link">Privacy</a>
+                                <div class="language-selector">
+                                    <span>English (US)</span>
+                                    <i class="fas fa-chevron-down"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Business Information Modal -->
+    <div class="modal-overlay" id="businessInfoModal">
+        <div class="modal-container signup-modal">
+            <div class="signup-content">
+                <div class="signup-left">
+                    <div class="signup-header">
+                        <div class="volusion-logo">
+                            <div class="logo-icon">
+                                <i class="fas fa-gem"></i>
+                            </div>
+                            <span class="logo-text">Volusion</span>
+                        </div>
+                        <button class="modal-close" data-modal="businessInfoModal">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                    <div class="signup-info">
+                        <h2>Tell us about your business to get started with payments.</h2>
+                        <div class="progress-indicator">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 25%"></div>
+                            </div>
+                            <span class="progress-text">Step 1 of 4</span>
+                        </div>
+                        <div class="back-link" id="businessBackLink">
+                            <i class="fas fa-arrow-left"></i>
+                            <span>Back</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="signup-right">
+                    <div class="signup-form-container">
+                        <form class="signup-form" id="businessInfoForm">
+                            <h3>Business Information</h3>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="businessName">Business Name *</label>
+                                    <input 
+                                        type="text" 
+                                        id="businessName" 
+                                        name="businessName" 
+                                        placeholder="Your Company Name"
+                                        required
+                                    />
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group half">
+                                    <label for="businessType">Business Type *</label>
+                                    <select id="businessType" name="businessType" required>
+                                        <option value="">Select business type</option>
+                                        <option value="corporation">Corporation</option>
+                                        <option value="llc">LLC</option>
+                                        <option value="partnership">Partnership</option>
+                                        <option value="sole_proprietorship">Sole Proprietorship</option>
+                                        <option value="nonprofit">Non-profit</option>
+                                    </select>
+                                </div>
+                                <div class="form-group half">
+                                    <label for="taxId">Tax ID (EIN) *</label>
+                                    <input 
+                                        type="text" 
+                                        id="taxId" 
+                                        name="taxId" 
+                                        placeholder="12-3456789"
+                                        required
+                                    />
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="businessAddress">Business Address *</label>
+                                    <input 
+                                        type="text" 
+                                        id="businessAddress" 
+                                        name="businessAddress" 
+                                        placeholder="123 Main Street"
+                                        required
+                                    />
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group half">
+                                    <label for="city">City *</label>
+                                    <input 
+                                        type="text" 
+                                        id="city" 
+                                        name="city" 
+                                        placeholder="Austin"
+                                        required
+                                    />
+                                </div>
+                                <div class="form-group quarter">
+                                    <label for="state">State *</label>
+                                    <select id="state" name="state" required>
+                                        <option value="">State</option>
+                                        <option value="TX">TX</option>
+                                        <option value="CA">CA</option>
+                                        <option value="NY">NY</option>
+                                        <option value="FL">FL</option>
+                                        <!-- Add more states as needed -->
+                                    </select>
+                                </div>
+                                <div class="form-group quarter">
+                                    <label for="zipCode">ZIP Code *</label>
+                                    <input 
+                                        type="text" 
+                                        id="zipCode" 
+                                        name="zipCode" 
+                                        placeholder="78730"
+                                        required
+                                    />
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group half">
+                                    <label for="businessPhone">Business Phone *</label>
+                                    <input 
+                                        type="tel" 
+                                        id="businessPhone" 
+                                        name="businessPhone" 
+                                        placeholder="(512) 555-0123"
+                                        required
+                                    />
+                                </div>
+                                <div class="form-group half">
+                                    <label for="website">Website</label>
+                                    <input 
+                                        type="url" 
+                                        id="website" 
+                                        name="website" 
+                                        placeholder="https://yourstore.com"
+                                    />
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="monthlyVolume">Expected Monthly Processing Volume *</label>
+                                    <select id="monthlyVolume" name="monthlyVolume" required>
+                                        <option value="">Select monthly volume</option>
+                                        <option value="0-1000">$0 - $1,000</option>
+                                        <option value="1000-5000">$1,000 - $5,000</option>
+                                        <option value="5000-25000">$5,000 - $25,000</option>
+                                        <option value="25000-100000">$25,000 - $100,000</option>
+                                        <option value="100000+">$100,000+</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <button type="submit" class="btn-submit">
+                                Continue
+                                <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </form>
+                        
+                        <div class="signup-footer">
+                            <div class="powered-by">
+                                <span>Powered by</span>
+                                <div class="stripe-logo">
+                                    <span>stripe</span>
+                                </div>
+                            </div>
+                            <div class="footer-links">
+                                <a href="#" class="footer-link">Privacy</a>
+                                <div class="language-selector">
+                                    <span>English (US)</span>
+                                    <i class="fas fa-chevron-down"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Payment Capture Settings Modal -->
+    <div class="modal-overlay" id="paymentCaptureModal">
+        <div class="modal-container capture-modal">
+            <div class="modal-header">
+                <h3 class="modal-title">Payment Capture Settings</h3>
+                <button class="modal-close" data-modal="paymentCaptureModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form class="capture-settings-form" id="captureSettingsForm">
+                    <div class="radio-group">
+                        <div class="radio-option recommended">
+                            <input type="radio" id="autoCapture" name="captureMethod" value="automatic" checked>
+                            <label for="autoCapture" class="radio-label">
+                                <div class="radio-content">
+                                    <h4 class="radio-title">Automatic Authorize and Capture</h4>
+                                    <p class="radio-description">
+                                        When selected, your customer's credit card will be both authorized and charged 
+                                        automatically upon checkout. This setting removes the need to manually capture 
+                                        payment on each individual order.
+                                    </p>
+                                </div>
+                            </label>
+                        </div>
+                        
+                        <div class="radio-option">
+                            <input type="radio" id="autoAuthManualCapture" name="captureMethod" value="authorize_manual">
+                            <label for="autoAuthManualCapture" class="radio-label">
+                                <div class="radio-content">
+                                    <h4 class="radio-title">Automatic Authorize, Manual Capture</h4>
+                                    <p class="radio-description">
+                                        When selected, your customer's credit card will be authorized for the purchase 
+                                        amount automatically when an order is placed, assuring you that your customer has 
+                                        the necessary funds to complete the transaction. This gives you the opportunity to 
+                                        review the order and you must 'capture' the transaction manually to collect payment 
+                                        once ready.
+                                    </p>
+                                </div>
+                            </label>
+                        </div>
+                        
+                        <div class="radio-option">
+                            <input type="radio" id="manualCapture" name="captureMethod" value="manual">
+                            <label for="manualCapture" class="radio-label">
+                                <div class="radio-content">
+                                    <h4 class="radio-title">Manual Authorize and Capture</h4>
+                                    <p class="radio-description">
+                                        When selected, your customer's credit card will not be authorized or captured 
+                                        automatically and must be done manually. This setting does not support the input of 
+                                        CVV2 information, and generally it should only be selected when required by your 
+                                        merchant services provider.
+                                    </p>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="help-section">
+                        <p class="help-text">
+                            Checkout our helpcenter article on payment processing 
+                            <a href="#" class="help-link">here <i class="fas fa-external-link-alt"></i></a>
+                        </p>
+                    </div>
+                    
+                    <div class="modal-actions">
+                        <button type="button" class="btn btn-secondary" data-modal="paymentCaptureModal">
+                            Cancel
+                        </button>
+                        <button type="submit" class="btn btn-primary">
+                            Save
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Add Payment Method Modal -->
+    <div class="modal-overlay" id="paymentMethodModal">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h3 class="modal-title">Add Payment Method</h3>
+                <button class="modal-close" id="closeModalBtn">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p class="modal-description">Choose a payment method to add to your store:</p>
+                <div class="payment-options">
+                    <div class="payment-option recommended" data-payment="volusion">
+                        <div class="option-icon">
+                            <i class="fas fa-credit-card"></i>
+                        </div>
+                        <div class="option-content">
+                            <h4 class="option-title">Volusion Payments</h4>
+                            <p class="option-description">Recommended solution with competitive rates</p>
+                            <span class="recommended-badge">Recommended</span>
+                        </div>
+                        <div class="option-arrow">
+                            <i class="fas fa-chevron-right"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="payment-option" data-payment="paypal">
+                        <div class="option-icon">
+                            <i class="fab fa-paypal"></i>
+                        </div>
+                        <div class="option-content">
+                            <h4 class="option-title">PayPal</h4>
+                            <p class="option-description">Accept payments through PayPal</p>
+                        </div>
+                        <div class="option-arrow">
+                            <i class="fas fa-chevron-right"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="payment-option non-preferred" data-payment="other">
+                        <div class="option-icon">
+                            <i class="fas fa-university"></i>
+                        </div>
+                        <div class="option-content">
+                            <h4 class="option-title">Other Credit Card</h4>
+                            <p class="option-description">Third-party credit card processor (non-preferred)</p>
+                            <span class="non-preferred-badge">Non-preferred</span>
+                        </div>
+                        <div class="option-arrow">
+                            <i class="fas fa-chevron-right"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
